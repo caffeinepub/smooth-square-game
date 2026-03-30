@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Page background: white */
+    --background: 1 0 0;
+    --foreground: 0.12 0.025 250;
+
+    /* Card surfaces: light gray-blue */
+    --card: 0.975 0.008 240;
+    --card-foreground: 0.12 0.025 250;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.12 0.025 250;
+
+    /* Primary brand blue: #2F6FED -> oklch approx */
+    --primary: 0.52 0.19 258;
+    --primary-foreground: 1 0 0;
+
+    /* Secondary: light gray-blue surface */
+    --secondary: 0.945 0.012 240;
+    --secondary-foreground: 0.12 0.025 250;
+
+    /* Muted: slate text #667085 */
+    --muted: 0.945 0.012 240;
+    --muted-foreground: 0.52 0.02 250;
+
+    /* Accent green: #2FB67C */
+    --accent: 0.66 0.155 158;
+    --accent-foreground: 1 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border: #D7DEE8 */
+    --border: 0.88 0.015 245;
+    --input: 0.88 0.015 245;
+    --ring: 0.52 0.19 258;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.975 0.008 240;
+    --sidebar-foreground: 0.12 0.025 250;
+    --sidebar-primary: 0.52 0.19 258;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.945 0.012 240;
+    --sidebar-accent-foreground: 0.12 0.025 250;
+    --sidebar-border: 0.88 0.015 245;
+    --sidebar-ring: 0.52 0.19 258;
+
+    /* Custom tokens */
+    --brand-blue: 0.52 0.19 258;
+    --brand-blue-dark: 0.46 0.19 258;
+    --brand-green: 0.66 0.155 158;
+    --brand-green-dark: 0.58 0.155 158;
+    --surface-light: 0.965 0.01 240;
+    --surface-footer: 0.935 0.014 240;
+    --stop-btn: 0.82 0.012 245;
+    --stop-btn-icon: 0.45 0.02 250;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .btn-brand-blue {
+    background-color: oklch(var(--brand-blue));
+    color: white;
+  }
+  .btn-brand-blue:hover {
+    background-color: oklch(var(--brand-blue-dark));
+  }
+  .btn-accent-green {
+    background-color: oklch(var(--brand-green));
+    color: white;
+  }
+  .btn-accent-green:hover {
+    background-color: oklch(var(--brand-green-dark));
+  }
+  .surface-light {
+    background-color: oklch(var(--surface-light));
+  }
+  .surface-footer {
+    background-color: oklch(var(--surface-footer));
+  }
+}
